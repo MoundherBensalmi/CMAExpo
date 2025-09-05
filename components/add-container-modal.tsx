@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {Modal, View, TextInput, Button, StyleSheet, TouchableOpacity, Text} from "react-native";
+import {Modal, View, TextInput, StyleSheet, TouchableOpacity, Text} from "react-native";
 import {buttonStyles} from "@/constants/button-styles";
 import api from "@/utils/api";
 
@@ -14,7 +14,7 @@ export const AddContainerModal = ({open, setOpen}: AddContainerModalProps) => {
     const handleSave = () => {
         console.log("Container number:", text);
         api.post(`/containers/${text}`)
-            .then((res) => {
+            .then(() => {
                 alert("Container added successfully");
                 setText("")
                 setOpen(false);

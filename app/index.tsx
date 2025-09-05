@@ -1,7 +1,7 @@
 import {
     ActivityIndicator,
-    Animated, Button,
-    FlatList, Pressable,
+    Animated,
+    FlatList,
     RefreshControl,
     StyleSheet,
     Text,
