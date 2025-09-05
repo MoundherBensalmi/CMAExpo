@@ -128,7 +128,7 @@ const HomeScreen = () => {
             />
 
             <FlatList
-                data={[...containers, ...containers, ...containers, ...containers, ...containers, ...containers,]}
+                data={[...containers]}
                 keyExtractor={(item, index) => `${item.id}-${index}`}
                 renderItem={renderContainerItem}
                 scrollEventThrottle={16}

@@ -2,9 +2,12 @@ import {Container} from "@/model/container";
 import {db} from "@/db/db";
 import {containers} from "@/db/schema";
 import {eq} from "drizzle-orm";
+import {notInArray} from "drizzle-orm/sql/expressions/conditions";
 
-export const syncContainers = async (containers: Container[]) => {
-    await Promise.all(containers.map((c) => setContainer(c)));
+export const syncContainers = async (containersList: Container[]) => {
+    await Promise.all(containersList.map((c) => setContainer(c)));
+    const containersIDs = containersList.map((container) => container.id);
+    await db.delete(containers).where(notInArray(containers.id, containersIDs))
 }
 
 export const setContainer = async (container: Container) => {
