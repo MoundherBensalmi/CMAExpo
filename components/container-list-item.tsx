@@ -3,6 +3,7 @@ import {View, Text, StyleSheet, TouchableOpacity} from "react-native";
 import {MaterialCommunityIcons} from "@expo/vector-icons";
 import {router} from "expo-router";
 import {Container} from "@/model/container";
+import {datesDifference} from "@/utils/dates";
 
 type ContainerItemProps = {
     container: Container,
@@ -12,13 +13,17 @@ type ContainerItemProps = {
 export const ContainerItem: React.FC<ContainerItemProps> = (
     {
         container,
-        status = "normal",
     }
 ) => {
 
     if (!container) {
         return <View/>;
     }
+
+    const today = new Date();
+    const toDate = container.toDate ? new Date(container.toDate) : today;
+    const dateDifference = datesDifference(toDate, today)
+    const status = dateDifference > 25 ? "normal" : "warning";
 
     return (
         <TouchableOpacity
@@ -47,7 +52,16 @@ export const ContainerItem: React.FC<ContainerItemProps> = (
             </View>
             <View style={styles.textWrapper}>
                 <Text style={styles.title}>{container.containerNumber}</Text>
-                {container.toDate && <Text style={styles.subtitle}>{container.toDate}</Text>}
+                {container.toDate &&
+                    <Text style={styles.subtitle}>
+                        {container.toDate}
+                        {"   |   "}
+                        <Text style={{
+                            color: status === "warning" ? "#bf2323" : "#64748b"
+                        }}>
+                            {dateDifference} days until arrival
+                        </Text>
+                    </Text>}
             </View>
         </TouchableOpacity>
     );
@@ -99,7 +113,7 @@ const styles = StyleSheet.create({
         fontWeight: "500",
         color: "#0f172a",
         lineHeight: 22,
-        marginBottom: 2,
+        marginBottom: 10,
     },
     subtitle: {
         fontSize: 14,
