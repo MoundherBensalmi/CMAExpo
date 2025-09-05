@@ -5,7 +5,6 @@ import {Container} from "@/model/container";
 import api from "@/utils/api";
 import {ContainerItem} from "@/components/container-list-item";
 import {CollapsingHeader, HEADER_MAX_HEIGHT} from "@/components/main-header";
-import {db} from "@/db/db";
 import {getContainers, syncContainers} from "@/services/containerService";
 
 const HomeScreen = () => {
