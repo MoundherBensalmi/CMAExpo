@@ -3,7 +3,6 @@ import {useLocalSearchParams} from "expo-router";
 import {SafeAreaView} from "react-native-safe-area-context";
 import React, {useCallback, useEffect, useState} from "react";
 import {Container} from "@/model/container";
-import api from "@/utils/api";
 import {datesDifference, formatFullDate} from "@/utils/dates";
 import {db} from "@/db/db";
 import {containers} from "@/db/schema";
