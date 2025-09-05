@@ -7,6 +7,7 @@ import {datesDifference, formatFullDate} from "@/utils/dates";
 import {db} from "@/db/db";
 import {containers} from "@/db/schema";
 import {eq} from "drizzle-orm";
+import ContainerTimeline from "@/components/container-timeline";
 
 const ContainerDetailsScreen = () => {
     const {id} = useLocalSearchParams<{ id: string }>();
@@ -82,6 +83,7 @@ const ContainerDetailsScreen = () => {
     }
 
     if (container) {
+        console.log(container);
         const dateDifference = datesDifference(container.toDate ? new Date(container.toDate) : new Date(), new Date())
         return (
             <SafeAreaView style={styles.safeArea}>
@@ -143,8 +145,9 @@ const ContainerDetailsScreen = () => {
                 </View>
 
                 <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-                    <Text>{id}</Text>
-
+                    <ContainerTimeline
+                        timeline={container.detailedData?.timeline}
+                    />
                 </ScrollView>
 
             </SafeAreaView>
@@ -166,6 +169,8 @@ const styles = StyleSheet.create({
     },
     scrollView: {
         flex: 1,
+        marginTop: 5,
+        paddingHorizontal: 20,
     },
     headerContainer: {
         marginTop: 10,
