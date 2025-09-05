@@ -1,4 +1,13 @@
-import {ActivityIndicator, Animated, FlatList, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {
+    ActivityIndicator,
+    Animated,
+    FlatList,
+    RefreshControl,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
+} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import {useCallback, useEffect, useRef, useState} from "react";
 import {Container} from "@/model/container";
@@ -9,6 +18,7 @@ import {getContainers, syncContainers} from "@/services/containerService";
 
 const HomeScreen = () => {
     const [isLoading, setIsLoading] = useState(true);
+    const [isRefreshing, setIsRefreshing] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [containers, setContainers] = useState<Container[]>([]);
     const scrollY = useRef(new Animated.Value(0)).current;
@@ -25,28 +35,46 @@ const HomeScreen = () => {
         }
     }
 
-    const fetchContainers = useCallback(async () => {
-        setIsLoading(true);
-        // await new Promise(resolve => setTimeout(resolve, 1000));
-        await api.get("/containers")
+    const fetchContainers = useCallback(async (): Promise<Container[]> => {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        return await api.get("/containers")
             .then((res) => {
-                const fetchedContainers = res.data.containers.map((container: any) => {
+                return res.data.containers.map((container: any) => {
                     return Container.fromJson(container);
-                })
-                setContainers(fetchedContainers);
-                setIsLoading(false);
-
-                syncContainers(fetchedContainers);
+                });
             })
             .catch((error) => {
                 console.log(error);
-                getDBContainers()
-            })
+                throw error;
+            });
     }, [])
 
     useEffect(() => {
-        fetchContainers().then()
+        setIsLoading(true);
+        fetchContainers().then((fetchedContainers: Container[]) => {
+            setContainers(fetchedContainers);
+            setIsLoading(false);
+            syncContainers(fetchedContainers).then();
+        }).catch((_) => {
+            getDBContainers().then()
+        })
     }, [fetchContainers])
+
+    const onRefresh = () => {
+        setIsRefreshing(true);
+        fetchContainers()
+            .then((fetchedContainers: Container[]) => {
+                setContainers(fetchedContainers);
+                syncContainers(fetchedContainers).then();
+            })
+            .catch((error) => {
+                console.log(error);
+                getDBContainers().then()
+            })
+            .finally(() => {
+                setIsRefreshing(false);
+            })
+    }
 
     const renderContainerItem = ({item}: { item: Container }) => {
         return (
@@ -106,6 +134,14 @@ const HomeScreen = () => {
                     paddingBottom: 20,
                 }}
                 showsVerticalScrollIndicator={false}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={isRefreshing}
+                        onRefresh={onRefresh}
+                        colors={["#007AFF"]}
+                        progressViewOffset={HEADER_MAX_HEIGHT}
+                    />
+                }
             />
         </SafeAreaView>
     )
