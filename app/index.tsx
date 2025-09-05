@@ -20,6 +20,8 @@ const HomeScreen = () => {
         } catch (error) {
             console.log(error);
             setError("Error getting containers")
+        } finally {
+            setIsLoading(false);
         }
     }
 
