@@ -43,7 +43,7 @@ const HomeScreen = () => {
 
     useEffect(() => {
         fetchContainers().then()
-    }, [])
+    }, [fetchContainers])
 
     const renderContainerItem = ({item}: { item: Container }) => {
         return (
