@@ -1,7 +1,7 @@
 import {
     ActivityIndicator,
-    Animated,
-    FlatList,
+    Animated, Button,
+    FlatList, Pressable,
     RefreshControl,
     StyleSheet,
     Text,
@@ -15,6 +15,8 @@ import api from "@/utils/api";
 import {ContainerItem} from "@/components/container-list-item";
 import {CollapsingHeader, HEADER_MAX_HEIGHT} from "@/components/main-header";
 import {getContainers, syncContainers} from "@/services/containerService";
+import {buttonStyles} from "@/constants/button-styles";
+import {AddContainerModal} from "@/components/add-container-modal";
 
 const HomeScreen = () => {
     const [isLoading, setIsLoading] = useState(true);
@@ -22,6 +24,8 @@ const HomeScreen = () => {
     const [error, setError] = useState<string | null>(null);
     const [containers, setContainers] = useState<Container[]>([]);
     const scrollY = useRef(new Animated.Value(0)).current;
+
+    const [addContainerModalOpen, setAddContainerModalOpen] = useState(false);
 
     const getDBContainers = async () => {
         try {
@@ -36,7 +40,7 @@ const HomeScreen = () => {
     }
 
     const fetchContainers = useCallback(async (): Promise<Container[]> => {
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        // await new Promise(resolve => setTimeout(resolve, 1000));
         return await api.get("/containers")
             .then((res) => {
                 return res.data.containers.map((container: any) => {
@@ -120,11 +124,27 @@ const HomeScreen = () => {
             />
 
             <FlatList
-                data={containers}
+                data={[...containers, ...containers, ...containers, ...containers, ...containers, ...containers,]}
                 keyExtractor={(item, index) => `${item.id}-${index}`}
                 renderItem={renderContainerItem}
                 scrollEventThrottle={16}
                 ItemSeparatorComponent={() => <View style={{height: 2}}/>}
+                ListHeaderComponent={() => {
+                    return (
+                        <View style={{
+                            marginBottom: 20,
+                            paddingHorizontal: 20
+                        }}>
+                            <TouchableOpacity
+                                style={buttonStyles.button}
+                                activeOpacity={0.8}
+                                onPress={() => setAddContainerModalOpen(true)}
+                            >
+                                <Text style={buttonStyles.text}>Add Container</Text>
+                            </TouchableOpacity>
+                        </View>
+                    )
+                }}
                 onScroll={Animated.event(
                     [{nativeEvent: {contentOffset: {y: scrollY}}}],
                     {useNativeDriver: false}
@@ -142,6 +162,11 @@ const HomeScreen = () => {
                         progressViewOffset={HEADER_MAX_HEIGHT}
                     />
                 }
+            />
+
+            <AddContainerModal
+                open={addContainerModalOpen}
+                setOpen={setAddContainerModalOpen}
             />
         </SafeAreaView>
     )
