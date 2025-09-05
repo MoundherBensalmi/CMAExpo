@@ -1,6 +1,6 @@
 import {ActivityIndicator, Animated, FlatList, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
-import {useEffect, useRef, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import {Container} from "@/model/container";
 import api from "@/utils/api";
 import {ContainerItem} from "@/components/container-list-item";
@@ -25,7 +25,7 @@ const HomeScreen = () => {
         }
     }
 
-    const fetchContainers = async () => {
+    const fetchContainers = useCallback(async () => {
         setIsLoading(true);
         // await new Promise(resolve => setTimeout(resolve, 1000));
         await api.get("/containers")
@@ -38,7 +38,7 @@ const HomeScreen = () => {
                 console.log(error);
                 getDBContainers()
             })
-    }
+    }, [])
 
     useEffect(() => {
         fetchContainers().then()
