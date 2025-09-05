@@ -90,7 +90,7 @@ const ContainerDetailsScreen = () => {
                         <Text style={styles.headerTitle}>Container Details</Text>
                         <Text style={{
                             ...styles.containerNumber,
-                            color: dateDifference > 25 ? "#3b82f6" : "#b00020"
+                            color: container.arrived === 1 ? "rgba(81,193,66,1)" : dateDifference > 25 ? "#3b82f6" : "#b00020"
                         }}>
                             {container.containerNumber}
                         </Text>
@@ -108,8 +108,7 @@ const ContainerDetailsScreen = () => {
                             {container.detailedData?.to?.location} - {container.detailedData?.to?.date && formatFullDate(container.detailedData?.to?.date)}
                         </Text>
 
-                        {/* I did use "!" at the beginning to get the not arrived containers */}
-                        {!(container.arrived === 1 || (container.toDate && new Date(container.toDate) <= new Date())) ? (
+                        {(container.arrived === 0 || (container.toDate && new Date(container.toDate) > new Date())) ? (
                             <View
                                 style={{
                                     width: "100%",
@@ -124,7 +123,22 @@ const ContainerDetailsScreen = () => {
                             >
                                 <Text>Days until arrival: {dateDifference}</Text>
                             </View>
-                        ) : null}
+                        ) : (
+                            <View
+                                style={{
+                                    width: "100%",
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                    backgroundColor: "rgba(81,193,66,0.5)",
+                                    marginTop: 20,
+                                    paddingVertical: 10,
+                                    borderRadius: 8,
+
+                                }}
+                            >
+                                <Text style={{fontSize: 14, fontWeight: "bold"}}>Arrived</Text>
+                            </View>
+                        )}
                     </View>
                 </View>
 
