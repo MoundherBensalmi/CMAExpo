@@ -5,12 +5,26 @@ import {Container} from "@/model/container";
 import api from "@/utils/api";
 import {ContainerItem} from "@/components/container-list-item";
 import {CollapsingHeader, HEADER_MAX_HEIGHT} from "@/components/main-header";
+import {db} from "@/db/db";
+import {getContainers, syncContainers} from "@/services/containerService";
 
 const HomeScreen = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [containers, setContainers] = useState<Container[]>([]);
     const scrollY = useRef(new Animated.Value(0)).current;
+
+    const getDBContainers = async () => {
+        try {
+            const dbContainers = await getContainers();
+            setContainers(dbContainers)
+        } catch (error) {
+            console.log(error);
+            setError("Error getting containers")
+        } finally {
+            setIsLoading(false);
+        }
+    }
 
     const fetchContainers = async () => {
         setIsLoading(true);
@@ -19,11 +33,11 @@ const HomeScreen = () => {
             .then((res) => {
                 setContainers(res.data.containers);
                 setIsLoading(false);
+                syncContainers(res.data.containers);
             })
             .catch((error) => {
-                setError(error.message);
-                setIsLoading(false);
-                console.log(error.request);
+                console.log(error);
+                getDBContainers()
             })
     }
 
