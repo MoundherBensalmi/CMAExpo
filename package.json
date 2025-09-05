@@ -16,6 +16,8 @@
     "@react-navigation/elements": "^2.6.3",
     "@react-navigation/native": "^7.1.8",
     "axios": "^1.11.0",
+    "babel-plugin-inline-import": "^3.0.0",
+    "drizzle-orm": "^0.44.5",
     "expo": "~54.0.0-preview.14",
     "expo-build-properties": "~1.0.7",
     "expo-constants": "~18.0.7",
@@ -25,6 +27,7 @@
     "expo-linking": "~8.0.7",
     "expo-router": "~6.0.0-preview.14",
     "expo-splash-screen": "~31.0.8",
+    "expo-sqlite": "^16.0.7",
     "expo-status-bar": "~3.0.7",
     "expo-symbols": "~1.0.6",
     "expo-web-browser": "~15.0.6",
@@ -40,6 +43,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
+    "drizzle-kit": "^0.31.4",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~10.0.0",
     "typescript": "~5.9.2"
