@@ -53,7 +53,7 @@ const HomeScreen = () => {
             });
     }, [])
 
-    useEffect(() => {
+    const init = useCallback(() => {
         setIsLoading(true);
         fetchContainers().then((fetchedContainers: Container[]) => {
             setContainers(fetchedContainers);
@@ -63,6 +63,10 @@ const HomeScreen = () => {
             getDBContainers().then()
         })
     }, [fetchContainers])
+
+    useEffect(() => {
+        init()
+    }, [init])
 
     const onRefresh = () => {
         setIsRefreshing(true);
@@ -167,6 +171,7 @@ const HomeScreen = () => {
             <AddContainerModal
                 open={addContainerModalOpen}
                 setOpen={setAddContainerModalOpen}
+                onSuccess={onRefresh}
             />
         </SafeAreaView>
     )

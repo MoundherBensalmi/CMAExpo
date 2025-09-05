@@ -6,9 +6,10 @@ import api from "@/utils/api";
 type AddContainerModalProps = {
     open: boolean;
     setOpen: (value: boolean) => void;
+    onSuccess: () => void;
 };
 
-export const AddContainerModal = ({open, setOpen}: AddContainerModalProps) => {
+export const AddContainerModal = ({open, setOpen, onSuccess}: AddContainerModalProps) => {
     const [text, setText] = useState("");
 
     const handleSave = () => {
@@ -18,6 +19,7 @@ export const AddContainerModal = ({open, setOpen}: AddContainerModalProps) => {
                 alert("Container added successfully");
                 setText("")
                 setOpen(false);
+                onSuccess()
             })
             .catch((err) => {
                 console.log(err.response?.data?.error);
