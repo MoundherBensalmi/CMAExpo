@@ -35,28 +35,28 @@ export class Container implements ContainerRow {
     static fromJson(json: any): Container {
         return new Container({
             id: json.id,
-            containerNumber: json.container_number,
-            fromDate: json.from_date,
-            toDate: json.to_date,
+            containerNumber: json.containerNumber,
+            fromDate: json.fromDate,
+            toDate: json.toDate,
             arrived: json.arrived,
-            jsonData: json.json_data,
-            createdAt: json.created_at,
-            deletedAt: json.deleted_at,
-            lastFetchAt: json.last_fetch_at,
+            jsonData: json.jsonData,
+            createdAt: json.createdAt,
+            deletedAt: json.deletedAt,
+            lastFetchAt: json.lastFetchAt,
         });
     }
 
     toJson() {
         return {
             id: this.id,
-            container_number: this.containerNumber,
-            from_date: this.fromDate,
-            to_date: this.toDate,
+            containerNumber: this.containerNumber,
+            fromDate: this.fromDate,
+            toDate: this.toDate,
             arrived: this.arrived,
-            json_data: this.jsonData,
-            created_at: this.createdAt,
-            deleted_at: this.deletedAt,
-            last_fetch_at: this.lastFetchAt,
+            jsonData: this.jsonData,
+            createdAt: this.createdAt,
+            deletedAt: this.deletedAt,
+            lastFetchAt: this.lastFetchAt,
         };
     }
 }

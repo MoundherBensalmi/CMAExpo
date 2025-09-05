@@ -30,9 +30,13 @@ const HomeScreen = () => {
         // await new Promise(resolve => setTimeout(resolve, 1000));
         await api.get("/containers")
             .then((res) => {
-                setContainers(res.data.containers);
+                const fetchedContainers = res.data.containers.map((container: any) => {
+                    return Container.fromJson(container);
+                })
+                setContainers(fetchedContainers);
                 setIsLoading(false);
-                syncContainers(res.data.containers);
+
+                syncContainers(fetchedContainers);
             })
             .catch((error) => {
                 console.log(error);

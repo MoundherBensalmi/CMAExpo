@@ -27,7 +27,6 @@ export const ContainerItem: React.FC<ContainerItemProps> = (
                     pathname: "/[id]",
                     params: {
                         id: container.id,
-                        container: container,
                     }
                 })
             }}
